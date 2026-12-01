@@ -1,0 +1,114 @@
+# FAPA SID Beta 0.1
+
+Static web/PWA prototype for demonstration with simulated data.
+
+## Deploy to Vercel
+1. Create a GitHub repository and upload all files in this folder to its root.
+2. In Vercel choose Add New → Project.
+3. Import the GitHub repository.
+4. Framework Preset: Other. Build Command: leave blank. Output Directory: `.`.
+5. Deploy.
+
+## Important limitations
+- Role selection is a demonstration, not authentication.
+- Data is stored in JavaScript memory for the current browser session and is not shared between devices.
+- Do not enter confidential or real FAPA information.
+- Production use requires backend database, real authentication, access control, audit logging, backups and security review.
+
+{"cleanUrls":true,"trailingSlash":false}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#172b4d"/><path d="M64 15 112 104H16Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><circle cx="64" cy="75" r="12" fill="#8fb4ed"/></svg>
+const CACHE='fapa-sid-beta-01';const FILES=['/','/index.html','/manifest.webmanifest','/icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{let copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('/index.html'))))});
+{"name":"FAPA Strategic Intelligence Desk","short_name":"FAPA SID","start_url":"/","display":"standalone","background_color":"#f4f6fa","theme_color":"#172b4d","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d"><meta name="description" content="FAPA Strategic Intelligence Desk Beta">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>FAPA SID · Beta 0.1</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#172b4d;background:#f4f6fa;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}
+.top{background:#172b4d;color:white;padding:22px max(20px,calc((100% - 1080px)/2));}
+.top small{letter-spacing:.15em;color:#c7d5ed;font-weight:700}.top h1{margin:8px 0 4px;font-size:25px}.top p{margin:0;color:#d5deed;font-size:13px}
+.wrap{max-width:1080px;margin:24px auto;padding:0 18px}.panel{background:white;border:1px solid #e0e6ef;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #172b4d08}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0 0 7px}.muted{color:#65748b;font-size:13px;line-height:1.55}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d6deea;border-radius:8px;background:#fff;color:#172b4d}
+button{border:1px solid #d6deea;background:#fff;color:#172b4d;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+button.primary{background:#2456a6;color:#fff;border-color:#2456a6}button:hover{filter:brightness(.97)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.nav button.active{background:#e8effb;border-color:#8da9d4;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{font-size:27px;font-weight:800;margin:4px 0}.tag{display:inline-block;background:#edf2fa;color:#315487;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}
+.item{padding:13px 0;border-bottom:1px solid #e8edf4}.item:last-child{border:0}.item p{margin:6px 0}.hidden{display:none!important}
+footer{text-align:center;color:#7c899c;font-size:11px;padding:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top h1{font-size:30px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><small>FAPA · 2027–2030</small><h1>Strategic Intelligence Desk</h1><p>Anticipate · Diagnose · Transform &nbsp;|&nbsp; Beta 0.1 · Simulated data</p></header>
+<main class="wrap">
+<section id="login" class="panel">
+<h2>Access FAPA SID</h2><p class="muted">Choose an environment to explore the beta. This demo uses simulated role selection, not production authentication.</p>
+<label>Access environment</label><select id="role"><option value="member">Member Portal — Think Tank / Authorized Member</option><option value="leader">Leadership Portal — President / Leadership</option><option value="admin">Admin Portal — Administrator</option></select>
+<label>Display name</label><input id="username" value="FAPA Think Tank Member">
+<div style="margin-top:14px"><button class="primary" id="enter">Enter workspace →</button></div>
+</section>
+<section id="app" class="hidden">
+<div class="row between"><div><div class="muted" id="rolelabel"></div><strong id="welcome"></strong></div><button id="logout">Sign out</button></div>
+<nav id="nav" class="nav"></nav><div id="view"></div>
+</section>
+</main>
+<footer>FAPA SID Beta 0.1 · Concept demonstration · No real FAPA data</footer>
+<script>
+const $=id=>document.getElementById(id);
+let role='member',username='User',page='dashboard';
+let signals=[
+{id:1,title:'AI Transformation in Pharmacy',area:'Technology',priority:'High',status:'Under review',desc:'AI is changing drug discovery, clinical decision support and pharmacy workforce competencies.',owner:'Think Tank'},
+{id:2,title:'Digital Health Integration',area:'Digital Health',priority:'High',status:'Under review',desc:'Interoperability and connected healthcare create opportunities for regional pharmacy collaboration.',owner:'Think Tank'},
+{id:3,title:'Pharmaceutical Supply Chain Resilience',area:'Resilience',priority:'High',status:'Approved',desc:'Global supply vulnerabilities require strategic regional preparedness.',owner:'Think Tank'},
+{id:4,title:'Future Pharmacy Workforce',area:'Workforce',priority:'Medium',status:'New',desc:'Emerging competencies and professional education need strategic adaptation.',owner:'Think Tank'},
+{id:5,title:'Patient Safety & Medication Systems',area:'Patient Safety',priority:'High',status:'Approved',desc:'Medication safety and quality systems remain central to pharmaceutical care.',owner:'Think Tank'}];
+let tasks=[{title:'Review AI transformation trends',owner:'AI Working Group',status:'In progress',due:'2027-02-15'},{title:'Map regional digital health initiatives',owner:'Digital Health Group',status:'Pending',due:'2027-03-01'},{title:'Develop pharmaceutical resilience brief',owner:'Policy Group',status:'In progress',due:'2027-03-15'}];
+let briefs=[{title:'AI and the Future of Pharmacy',status:'Draft',text:'A proposed framework for AI readiness and professional transformation.'},{title:'Strengthening Pharmaceutical Resilience',status:'Under review',text:'Strategic options for regional pharmaceutical security.'}];
+let activity=['Beta workspace initialized','Five simulated intelligence signals loaded','Three illustrative Think Tank assignments created'];
+const menus={member:[['dashboard','Overview'],['signals','Intelligence Monitor'],['submit','Submit Intelligence'],['tasks','My Assignments'],['library','Knowledge Library'],['briefs','Policy Briefs']],leader:[['dashboard','Executive Dashboard'],['signals','Intelligence Monitor'],['analysis','Strategic Analysis'],['tasks','Project Portfolio'],['briefs','Policy Briefs'],['decisions','Decision Register']],admin:[['dashboard','System Dashboard'],['signals','Intelligence Monitor'],['tasks','Project Portfolio'],['users','User Governance'],['approvals','Content Approvals'],['audit','Activity Log']]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const metric=(a,b,c)=>`<div class="panel"><div class="muted">${a}</div><div class="metric">${b}</div><div class="muted">${c}</div></div>`;
+const card=(t,b,tag='INFORMATION')=>`<div class="panel"><div class="row between"><h3>${t}</h3><span class="tag">${tag}</span></div><p class="muted">${b}</p></div>`;
+function dashboard(){
+if(role==='member')return `<h2>Member Workspace</h2><p class="muted">Think Tank knowledge, assignments and intelligence contributions.</p><div class="grid">${metric('Intelligence signals',signals.length,'Shared intelligence')}${metric('Assignments',tasks.length,'Illustrative tasks')}${metric('Policy briefs',briefs.length,'Knowledge resources')}${metric('Session activities',activity.length,'Recent activities')}</div>${card('Featured intelligence','AI transformation in pharmacy is a major strategic opportunity for FAPA. Explore implications and contribute evidence.','HIGH PRIORITY')}<button class="primary" data-page="signals">Explore intelligence →</button>`;
+if(role==='leader')return `<h2>Executive Dashboard</h2><p class="muted">Strategic oversight · FAPA 2027–2030</p><div class="grid">${metric('Intelligence signals',signals.length,'Environmental monitoring')}${metric('High-priority issues',signals.filter(x=>x.priority==='High').length,'Strategic attention')}${metric('Projects',tasks.length,'Portfolio activities')}${metric('Policy briefs',briefs.length,'Decision resources')}</div>${card('Executive strategic signal','AI, digital health, patient safety, pharmaceutical resilience and workforce transformation require coordinated strategic responses.','LEADERSHIP ALERT')}${card('Presidential attention','Validate strategic priorities, identify capability gaps and establish measurable outcomes for 2027–2030.','ACTION REQUIRED')}<button class="primary" data-page="analysis">Open strategic analysis →</button>`;
+return `<h2>Administration Dashboard</h2><p class="muted">Platform governance and information management.</p><div class="grid">${metric('Intelligence records',signals.length,'Current session')}${metric('Pending approvals',signals.filter(x=>['Under review','New'].includes(x.status)).length,'Requires review')}${metric('Projects',tasks.length,'Registered')}${metric('Briefs',briefs.length,'Knowledge assets')}</div>${card('Governance status','Role-based access, review workflows and activity monitoring are demonstrated in this beta.','SYSTEM')}<button class="primary" data-page="approvals">Review submissions →</button>`;
+}
+function signalList(){return `<h2>Intelligence Monitor</h2><p class="muted">Environmental signals with strategic relevance to FAPA.</p><div class="panel">${signals.map(s=>`<div class="item"><div class="row between"><b>${esc(s.title)}</b><span class="tag">${esc(s.priority)}</span></div><p class="muted">${esc(s.area)} · ${esc(s.status)}</p><p class="muted">${esc(s.desc)}</p><small class="muted">Owner: ${esc(s.owner)}</small>${role!=='member'?`<div><button data-review="${s.id}">Review status</button></div>`:''}</div>`).join('')}</div>`}
+function submit(){return `<h2>Submit Intelligence</h2><p class="muted">Contribute an emerging issue, research finding or strategic signal.</p><form id="signalform" class="panel"><label>Intelligence title</label><input name="title" required placeholder="e.g. AI regulation in pharmacy"><label>Strategic area</label><select name="area"><option>Technology</option><option>Digital Health</option><option>Patient Safety</option><option>Resilience</option><option>Workforce</option><option>Policy</option><option>Other</option></select><label>Priority</label><select name="priority"><option>High</option><option>Medium</option><option>Low</option></select><label>Description and evidence</label><textarea name="desc" rows="4" required placeholder="Describe the signal, evidence and potential implications..."></textarea><button class="primary">Submit for review →</button></form><div id="submitmsg"></div>`}
+function taskList(){return `<h2>Project Portfolio & Assignments</h2><div class="panel">${tasks.map(t=>`<div class="item"><b>${esc(t.title)}</b><p class="muted">${esc(t.owner)} · Due ${esc(t.due)}</p><span class="tag">${esc(t.status)}</span>${role!=='member'?` <select data-task="${tasks.indexOf(t)}"><option ${t.status==='Pending'?'selected':''}>Pending</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select>`:''}</div>`).join('')}</div>${role!=='member'?'<button id="newtask" class="primary">+ Create assignment</button><div id="taskform"></div>':''}`}
+function briefList(){return `<h2>Policy Briefs</h2>${briefs.map(b=>card(esc(b.title),esc(b.text),esc(b.status))).join('')}<button id="newbrief" class="primary">+ Create simulated policy brief</button><div id="briefresult"></div>`}
+function analysis(){return `<h2>Strategic Analysis</h2><p class="muted">Illustrative synthesis of external change and FAPA strategic responses.</p>${card('1 · External environment','AI, digital health, patient safety, supply chain resilience and professional competencies.','ENVIRONMENT')}${card('2 · Organizational capability','Review governance, member expertise, regional networks, research capacity, advocacy and knowledge dissemination.','CAPABILITY')}${card('3 · Strategic gap','Identify mismatches between emerging external requirements and existing organizational capability.','GAP ANALYSIS')}${card('4 · Strategic response','Translate validated gaps into priorities, accountable projects, indicators and executive decisions.','RESPONSE')}<button id="generateanalysis" class="primary">Generate executive synthesis →</button><div id="analysisresult"></div>`}
+function decisions(){return `<h2>Executive Decision Register</h2>${card('Strategic priority validation','Review and approve proposed 2027–2030 strategic priorities.','PROPOSED')}${card('Think Tank mandate','Establish research and intelligence responsibilities for each strategic theme.','PROPOSED')}<div class="panel"><label>Record a simulated decision</label><textarea id="decisiontext" rows="3"></textarea><button id="savedecision" class="primary">Save decision</button><p id="decisionstatus" class="muted"></p></div>`}
+function users(){return `<h2>User Governance</h2><div class="panel">${[['President','Leadership','Executive oversight'],['Think Tank member','Member','Research and intelligence'],['Authorized contributor','Member','Assigned contributions'],['Administrator','Admin','Platform management']].map(u=>`<div class="item"><b>${u[0]}</b><p class="muted">${u[1]} · ${u[2]}</p></div>`).join('')}</div>${card('Access policy','Production system should implement authenticated accounts, least-privilege access and auditable permissions.','GOVERNANCE')}`}
+function approvals(){let pending=signals.filter(s=>['Under review','New'].includes(s.status));return `<h2>Content Approvals</h2><p class="muted">Review intelligence submitted by contributors.</p><div class="panel">${pending.map(s=>`<div class="item"><b>${esc(s.title)}</b><p class="muted">${esc(s.desc)}</p><div class="row"><button class="primary" data-approve="${s.id}">Approve</button><button data-reject="${s.id}">Return for revision</button></div></div>`).join('')||'<p class="muted">No pending submissions.</p>'}</div>`}
+function audit(){return `<h2>Activity Log</h2><div class="panel">${activity.map((a,i)=>`<div class="item">${i+1}. ${esc(a)}</div>`).join('')}</div>`}
+function render(){
+$('nav').innerHTML=menus[role].map(([id,label])=>`<button data-nav="${id}" class="${page===id?'active':''}">${label}</button>`).join('');
+const views={dashboard,signals:signalList,submit,tasks:taskList,library:()=>card('Research Library','AI and Pharmacy · Digital Health · Pharmaceutical Resilience · Patient Safety · Workforce Development','KNOWLEDGE'),briefs:briefList,analysis,decisions,users,approvals,audit};
+$('view').innerHTML=(views[page]||dashboard)();
+$('nav').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{page=b.dataset.nav;render()});
+$('view').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+const sf=$('signalform');if(sf)sf.onsubmit=e=>{e.preventDefault();let f=new FormData(sf);signals.unshift({id:Date.now(),title:f.get('title'),area:f.get('area'),priority:f.get('priority'),status:'New',desc:f.get('desc'),owner:username});activity.unshift('Submitted intelligence: '+f.get('title'));$('submitmsg').innerHTML=card('Submission successful','Added to the simulated review queue.','SUBMITTED');sf.reset()};
+$('view').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{let s=signals.find(x=>x.id==b.dataset.approve);s.status='Approved';activity.unshift('Approved: '+s.title);render()});
+$('view').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>{let s=signals.find(x=>x.id==b.dataset.reject);s.status='Revision requested';activity.unshift('Revision requested: '+s.title);render()});
+$('view').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{let s=signals.find(x=>x.id==b.dataset.review),v=prompt('Set status: New / Under review / Approved / Revision requested',s.status);if(v&&['New','Under review','Approved','Revision requested'].includes(v)){s.status=v;activity.unshift('Updated signal: '+s.title);render()}});
+$('view').querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{tasks[+b.dataset.task].status=b.value;activity.unshift('Updated project: '+tasks[+b.dataset.task].title)});
+const ga=$('generateanalysis');if(ga)ga.onclick=()=>{$('analysisresult').innerHTML=card('Executive synthesis','FAPA should develop an integrated response around AI readiness, digital health collaboration, patient safety, pharmaceutical resilience and future workforce development. Validate the organizational baseline, prioritize capability gaps and establish measurable outcomes.','SIMULATED OUTPUT')};
+const sd=$('savedecision');if(sd)sd.onclick=()=>{let v=$('decisiontext').value.trim();$('decisionstatus').textContent=v?'Decision saved in this browser session.':'Please enter a decision.';if(v)activity.unshift('Executive decision: '+v)};
+const nt=$('newtask');if(nt)nt.onclick=()=>{$('taskform').innerHTML='<div class="panel"><label>Assignment title</label><input id="tt"><label>Owner</label><input id="to"><label>Due date</label><input id="td" type="date"><button id="st" class="primary">Save assignment</button></div>';$('st').onclick=()=>{if(!$('tt').value.trim())return;tasks.push({title:$('tt').value,owner:$('to').value||'Unassigned',due:$('td').value||'TBD',status:'Pending'});activity.unshift('Created assignment');render()}};
+const nb=$('newbrief');if(nb)nb.onclick=()=>{$('briefresult').innerHTML='<div class="panel"><label>Brief title</label><input id="bt"><label>Summary</label><textarea id="bx" rows="3"></textarea><button id="sb" class="primary">Save draft</button></div>';$('sb').onclick=()=>{if(!$('bt').value.trim())return;briefs.unshift({title:$('bt').value,text:$('bx').value,status:'Draft'});activity.unshift('Created policy brief');render()}};
+}
+$('enter').onclick=()=>{role=$('role').value;username=$('username').value.trim()||'Authorized User';page='dashboard';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('rolelabel').textContent=role.toUpperCase()+' PORTAL';$('welcome').textContent='Welcome, '+username;render()};
+$('logout').onclick=()=>{$('app').classList.add('hidden');$('login').classList.remove('hidden')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body></html>
