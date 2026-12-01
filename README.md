@@ -2,8 +2,8 @@
 
 Static PWA prototype for the FAPA Strategic Intelligence Desk. The first operational content pilot is **AI Transformation in Pharmacy**.
 
-## Deploy
-Upload the contents of this folder to the existing GitHub repository connected to Vercel, replacing the prior Beta 0.1 files, then deploy. The existing Vercel project and URL can remain unchanged.
+## Update the existing Vercel project
+The original Beta 0.1 archive placed the application files inside the `fapa-sid-beta/` directory. This archive preserves that same directory structure. Replace the files inside the existing `fapa-sid-beta/` directory in the GitHub repository with these files, keeping the directory name and the Vercel Root Directory setting unchanged. Commit the changes and wait for the existing Vercel project to finish deploying. The existing project and URL can remain unchanged.
 
 ## Beta 0.2 additions
 - AI Transformation in Pharmacy panel available in Member, Leadership and Admin environments.
